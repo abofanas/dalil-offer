@@ -45,6 +45,11 @@ body{font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:#eef2f9;
 .cta:active{transform:translateY(3px);box-shadow:0 2px 0 #0e5320}
 .toast{display:none;background:var(--sky);border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;margin-top:10px}
 .toast.on{display:block}
+.vid{padding:26px 16px 4px}.vid h2{font-size:21px;font-weight:900;color:var(--blue);text-align:center;margin-bottom:12px}
+.vbox{position:relative;aspect-ratio:9/16;max-height:78vh;margin:0 auto;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#0f3f96,#1757c9);border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vbox .ph{padding:20px;font-weight:800;font-size:18px;line-height:1.7}
+.vbox .ph small{display:block;font-weight:600;font-size:14px;opacity:.85;margin-top:6px}
 .blk{padding:30px 16px 6px}
 .blk h2{font-size:25px;font-weight:900;line-height:1.35;text-align:center;margin-bottom:6px}
 .blk .sub{color:var(--mute);text-align:center;margin-bottom:16px;font-size:16px}
@@ -107,6 +112,11 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:18px 16px 6p
   </form>
 </div>
 
+<section class="vid" id="video">
+  <h2>شوف الكتاب من الداخل</h2>
+  <div class="vbox" id="vbox"><div class="ph">مكان الفيديو<small>يُضاف هنا فيديو الكتاب</small></div></div>
+</section>
+
 <div class="blk">
   <h2>شنو تلقى في كل دواء؟</h2>
   <p class="sub">مدخل واضح لكل دواء، داخل فصل لعائلته الدوائية.</p>
@@ -157,6 +167,11 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:18px 16px 6p
 
 <script>
 // Apps Script web app URL (set after deployment). Empty = preview mode, nothing is sent.
+// Book video: set VIDEO_SRC (mp4, short, under ~3 MB) to replace the placeholder.
+const VIDEO_SRC = "";
+(function(){const b=document.getElementById('vbox');if(!VIDEO_SRC)return;
+  b.innerHTML='<video muted playsinline loop preload="metadata" controls></video>';const v=b.firstChild;v.src=VIDEO_SRC;
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.5}).observe(v);})();
 const ORDER_URL = "";
 const f = document.getElementById('f');
 f.addEventListener('submit', async e => {
