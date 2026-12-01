@@ -50,6 +50,7 @@ body{font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:#eef2f9;
 .vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .vbox .ph{padding:20px;font-weight:800;font-size:18px;line-height:1.7}
 .vbox .ph small{display:block;font-weight:600;font-size:14px;opacity:.85;margin-top:6px}
+.rv{background:#fff;border:1.5px solid var(--line);border-right:5px solid var(--yellow);border-radius:14px;padding:14px 16px;margin:0 0 12px;box-shadow:0 2px 8px rgba(23,87,201,.06)}.rv p{font-size:16.5px;line-height:1.85;color:var(--ink)}
 .blk{padding:30px 16px 6px}
 .blk h2{font-size:25px;font-weight:900;line-height:1.35;text-align:center;margin-bottom:6px}
 .blk .sub{color:var(--mute);text-align:center;margin-bottom:16px;font-size:16px}
@@ -120,6 +121,12 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:18px 16px 6p
   <div class="vbox" id="vbox"><div class="ph">مكان الفيديو<small>يُضاف هنا فيديو الكتاب</small></div></div>
 </section>
 
+<section id="reviews" class="blk">
+  <h2>آراء القراء</h2>
+  <p class="sub">من رسائل قرّاء استلموا الكتاب</p>
+  <div id="reviews-list"><blockquote class="rv"><p>وصلني الكتاب اليوم اللهم بارك. اطلعت عليه فقط قعده وربي يبارك عالمعلومات اللي فيه، شكراً.</p></blockquote><blockquote class="rv"><p>السلام عليكم ورحمة الله وبركاته، ما شاء الله. الكتاب وصلني أمس، واليوم فعلاً ساعدني كثيراً وأنا واقفة أمام أرفف الصيدلية. مرتب وواضح، وسهّل عليّ أموراً كثيرة كنت محتارة فيها. جزاك الله خيراً، كتاب مفيد جداً، وأنصح به لكل من يعمل أو يدرس في مجال الصيدلة.</p></blockquote><blockquote class="rv"><p>فعلاً كتاب ما شاء الله فيه جميع المعلومات محتاجهن الصيدلي. كتاب فوق قمة الإبداع يستحق الشكر. بارك الله فيكم على المصداقية وجزاكم الله كل خير.</p></blockquote></div>
+</section>
+
 <div class="blk">
   <h2>شنو تلقى في كل دواء؟</h2>
   <p class="sub">مدخل واضح لكل دواء، داخل فصل لعائلته الدوائية.</p>
@@ -147,12 +154,6 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:18px 16px 6p
   <h2>لمن هذا الكتاب؟</h2>
   <div class="panel"><ul><li>الصيادلة في الصيدليات</li><li>طلبة وخريجو الصيدلة والطب</li><li>خريجو المعاهد الصحية</li></ul></div>
 </div>
-
-<!-- Reviews slot: add REAL customer reviews here, then remove the hidden attribute. -->
-<section id="reviews" class="blk" hidden>
-  <h2>آراء القراء</h2>
-  <div id="reviews-list"></div>
-</section>
 
 <div class="blk">
   <h2>أسئلة شائعة</h2>
