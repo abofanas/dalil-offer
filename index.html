@@ -171,7 +171,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:18px 16px 6p
 <script>
 // Apps Script web app URL (set after deployment). Empty = preview mode, nothing is sent.
 // Book video: set VIDEO_SRC (mp4, short, under ~3 MB) to replace the placeholder.
-const VIDEO_SRC = "";
+const VIDEO_SRC = "book.mp4";
 (function(){const b=document.getElementById('vbox');if(!VIDEO_SRC)return;
   b.innerHTML='<video muted playsinline loop preload="metadata" controls></video>';const v=b.firstChild;v.src=VIDEO_SRC;
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.5}).observe(v);})();
