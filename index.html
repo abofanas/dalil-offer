@@ -62,6 +62,8 @@
   .form-done__summary dt { color: var(--muted); }
   .form-done__summary dd { margin: 0; font-weight: 600; }
   .form-done__fine { color: var(--muted); font-size: var(--t-small, .85rem); margin: 0; }
+  .form-done__wa { display: inline-flex; margin-bottom: var(--s-2, .5rem); }
+  .form-done__hint { color: var(--muted); font-size: var(--t-small, .85rem); margin: 0 0 var(--s-4, 1rem); }
   /* hero photograph position */
   .hero--product .hero__stage > img { object-position: var(--ly-pos, 50% 28%); }
   /* video slot: the client's own page-flip film (576x1024, a 9:16 portrait) */
@@ -310,6 +312,8 @@
           <div><dt>المدينة</dt><dd data-done-city></dd></div>
           <div><dt>أقرب نقطة استلام</dt><dd data-done-point></dd></div>
         </dl>
+        <a class="btn btn--primary form-done__wa" data-wa-link href="https://wa.me/447402013798" target="_blank" rel="noopener">استلم فاتورتك على واتساب</a>
+        <p class="form-done__hint">يفتح محادثة واتساب معنا وفيها تفاصيل طلبك جاهزة، اضغط إرسال ونوصلك الفاتورة.</p>
         <p class="form-done__fine">الدفع عند الاستلام · رسوم التوصيل حسب المدينة</p>
       </div>
     </div>
@@ -382,6 +386,13 @@ const ORDER_URL = "https://script.google.com/macros/s/AKfycbwlUVDHS_s_LKHZS36beI
       done.querySelector('[data-done-city]').textContent = order.city;
       done.querySelector('[data-done-point]').textContent = order.point;
       done.querySelector('[data-done-qty]').textContent = (order.qty === 2 ? 'نسختان' : 'نسخة واحدة') + ' · ' + order.total + ' د.ل';
+      const waText = 'السلام عليكم، أنا ' + order.name + '. طلبت من صفحة دليل الصيدلي الذكي:\n' +
+        'الطلب: ' + (order.qty === 2 ? 'نسختان' : 'نسخة واحدة') + ' · ' + order.total + ' د.ل\n' +
+        'رقم الهاتف: ' + order.phone + '\n' +
+        'المدينة: ' + order.city + '\n' +
+        'أقرب نقطة استلام: ' + order.point + '\n' +
+        'أرسلوا لي الفاتورة من فضلكم.';
+      done.querySelector('[data-wa-link]').href = 'https://wa.me/447402013798?text=' + encodeURIComponent(waText);
       f.hidden = true;
       f.reset();
       done.hidden = false;
