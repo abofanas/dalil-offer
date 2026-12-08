@@ -50,6 +50,18 @@
   html { letter-spacing: 0; }
   h1, h2, h3, .t-stat, .nav__logo, .closing__name { letter-spacing: 0 !important; }
   .m-arrow { transform: scaleX(-1); }
+  /* order success panel */
+  .form[hidden], .form-done[hidden] { display: none !important; }
+  .form-done { text-align: center; padding: var(--s-6, 2rem) var(--s-5, 1.25rem); border: 1px solid rgba(127,127,127,.35); border-radius: var(--r-lg, 16px); }
+  .form-done:focus { outline: none; }
+  .form-done__badge { color: #1a7f4b; display: flex; justify-content: center; margin-bottom: var(--s-3, .75rem); }
+  .form-done__title { margin: 0 0 var(--s-2, .5rem); }
+  .form-done__lead { color: var(--muted); margin: 0 auto var(--s-4, 1rem); max-width: 36ch; }
+  .form-done__summary { display: grid; gap: var(--s-2, .5rem); margin: 0 0 var(--s-4, 1rem); padding: var(--s-4, 1rem); border-radius: var(--r-sm, 10px); background: rgba(127,127,127,.10); text-align: start; }
+  .form-done__summary > div { display: flex; justify-content: space-between; gap: 1rem; }
+  .form-done__summary dt { color: var(--muted); }
+  .form-done__summary dd { margin: 0; font-weight: 600; }
+  .form-done__fine { color: var(--muted); font-size: var(--t-small, .85rem); margin: 0; }
   /* hero photograph position */
   .hero--product .hero__stage > img { object-position: var(--ly-pos, 50% 28%); }
   /* video slot: the client's own page-flip film (576x1024, a 9:16 portrait) */
@@ -286,6 +298,20 @@
         <p class="form__status" role="status" data-form-status></p>
         <p class="t-small" style="color: var(--muted);">نتصل بك لتأكيد الطلب قبل الشحن. الدفع عند الاستلام.</p>
       </form>
+      <div class="form-done span-6 start-7" id="f-done" hidden tabindex="-1" role="status">
+        <div class="form-done__badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="44" height="44"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="form-done__title">تم إرسال طلبك</h3>
+        <p class="form-done__lead">شكراً لك. وصلنا طلبك، ونتصل بك على <b data-done-phone></b> لتأكيد الطلب قبل الشحن.</p>
+        <dl class="form-done__summary">
+          <div><dt>الطلب</dt><dd data-done-qty></dd></div>
+          <div><dt>الاسم</dt><dd data-done-name></dd></div>
+          <div><dt>المدينة</dt><dd data-done-city></dd></div>
+          <div><dt>أقرب نقطة استلام</dt><dd data-done-point></dd></div>
+        </dl>
+        <p class="form-done__fine">الدفع عند الاستلام · رسوم التوصيل حسب المدينة</p>
+      </div>
     </div>
   </section>
 </main>
@@ -333,22 +359,34 @@ const ORDER_URL = "https://script.google.com/macros/s/AKfycbwlUVDHS_s_LKHZS36beI
 (function () {
   const f = document.getElementById('f');
   const status = f.querySelector('[data-form-status]');
+  const done = document.getElementById('f-done');
   f.addEventListener('submit', e => {
     if (e.defaultPrevented) return; /* a field still needs fixing */
     e.preventDefault();
     const val = id => document.getElementById(id).value.trim();
     const q = Number((f.querySelector('input[name=q]:checked') || {}).value || 1);
+    /* identical payload to before: same keys, same values, same endpoint */
+    const order = { name: val('f-name'), phone: val('f-phone'), city: val('f-city'), point: val('f-point'), qty: q, total: 170 * q, company: '' };
     const btn = f.querySelector('[type=submit]');
     btn.disabled = true;
     const wait = setTimeout(() => { status.textContent = f.dataset.sending; }, 300);
     fetch(ORDER_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ name: val('f-name'), phone: val('f-phone'), city: val('f-city'), point: val('f-point'), qty: q, total: 170 * q, company: '' })
+      body: JSON.stringify(order)
     }).then(() => {
       clearTimeout(wait);
+      status.textContent = '';
+      done.querySelector('[data-done-name]').textContent = order.name;
+      done.querySelector('[data-done-phone]').textContent = order.phone;
+      done.querySelector('[data-done-city]').textContent = order.city;
+      done.querySelector('[data-done-point]').textContent = order.point;
+      done.querySelector('[data-done-qty]').textContent = (order.qty === 2 ? 'نسختان' : 'نسخة واحدة') + ' · ' + order.total + ' د.ل';
+      f.hidden = true;
       f.reset();
-      status.textContent = f.dataset.sent;
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }).catch(() => {
       clearTimeout(wait);
       status.textContent = f.dataset.failed;
